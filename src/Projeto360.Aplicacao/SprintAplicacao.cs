@@ -8,8 +8,6 @@ namespace Projeto360.Aplicacao;
 public class SprintAplicacao : ISprintAplicacao
 {
     // Letras (com acento), números e espaços.
-    private static readonly Regex NomeValido = new(@"^[A-Za-zÀ-ÿ0-9 ]+$");
-
     private readonly ISprintRepositorio _sprintRepositorio;
 
     public SprintAplicacao(ISprintRepositorio sprintRepositorio)
@@ -90,11 +88,6 @@ public class SprintAplicacao : ISprintAplicacao
         if (nome.Length < 3 || nome.Length > 100)
         {
             throw new ArgumentException("O nome da sprint deve ter entre 3 e 100 caracteres.");
-        }
-
-        if (!NomeValido.IsMatch(nome))
-        {
-            throw new ArgumentException("O nome da sprint não pode conter caracteres especiais.");
         }
 
         if (dto.ProjetoId <= 0)
